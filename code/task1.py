@@ -33,9 +33,9 @@ df = df.merge(kz_rr, on="year", how="left")
 df["notif_100k"] = (df["c_newinc"] / df["e_pop_num"] * 100000).round(1)
 
 def world_bank(pattern, name):
-    wb = pd.read_csv(find(pattern), skiprows=4)  # первые 4 строки служебные
-    row = wb.loc[wb["Country Code"] == "KAZ"].iloc[0]  # строка Казахстана
-    years = [c for c in wb.columns if c.isdigit()]  # столбцы-годы
+    wb = pd.read_csv(find(pattern), skiprows=4)  
+    row = wb.loc[wb["Country Code"] == "KAZ"].iloc[0]  
+    years = [c for c in wb.columns if c.isdigit()]  
     return pd.DataFrame(
         {"year": [int(y) for y in years], name: [row[y] for y in years]}
     )
