@@ -52,4 +52,4 @@ df = df[df["year"] >= 2000].sort_values("year")
 df.to_csv("tb_kz.csv", index=False, encoding="utf-8-sig")
 
 print(df.tail(10))
-print("Готово! Строк:", len(df))
+print("Строк:", len(df))
